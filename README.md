@@ -1,159 +1,354 @@
-# Turborepo starter
+# Booking System
 
-This Turborepo starter is maintained by the Turborepo core team.
+Full-stack booking management system built with Next.js, NestJS, PostgreSQL, and Drizzle ORM.
 
-## Using this example
+---
 
-Run the following command:
+## Tech Stack
 
-```sh
-npx create-turbo@latest
+| Layer | Technology |
+|---|---|
+| Frontend | Next.js 16 (App Router), TypeScript, TailwindCSS |
+| Backend | NestJS, TypeScript |
+| Validation | Zod (shared between frontend and backend) |
+| Database | PostgreSQL 16, Drizzle ORM |
+| Auth | JWT (`passport-jwt`) |
+| Monorepo | Turborepo + pnpm workspaces |
+
+---
+
+## Project Structure
+
+```text
+booking-system/
+├── apps/
+│   ├── web/          -> Next.js frontend (port 3000)
+│   └── api/          -> NestJS backend (port 4000)
+├── packages/
+│   └── schemas/      -> Shared Zod type definitions
+├── pnpm-workspace.yaml
+└── turbo.json
 ```
 
-## What's inside?
+---
 
-This Turborepo includes the following packages/apps:
+## Setup
 
-### Apps and Packages
+### Requirements
 
-- `docs`: a [Next.js](https://nextjs.org/) app
-- `web`: another [Next.js](https://nextjs.org/) app
-- `@repo/ui`: a stub React component library shared by both `web` and `docs` applications
-- `@repo/eslint-config`: `eslint` configurations (includes `eslint-config-next` and `eslint-config-prettier`)
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
+- Node.js 20+
+- pnpm 9+
+- Docker (for PostgreSQL)
 
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
+### 1. Install dependencies
 
-### Utilities
-
-This Turborepo has some additional tools already setup for you:
-
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
-
-### Build
-
-To build all apps and packages, run the following command:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo build
+```bash
+git clone <repo-url>
+cd booking-system
+pnpm install
 ```
 
-Without global `turbo`, use your package manager:
+### 2. Create environment files
 
-```sh
-cd my-turborepo
-npx turbo build
-pnpm dlx turbo build
-pnpm exec turbo build
+Create the local environment files for each app:
+
+```bash
+cp apps/api/.env.example apps/api/.env
+cp apps/web/.env.example apps/web/.env.local
 ```
 
-You can build a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
+Then fill in the values inside `apps/api/.env`.
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
+### 3. Start the database
 
-```sh
-turbo build --filter=docs
+```bash
+docker run --name booking-db \
+  -e POSTGRES_PASSWORD=password \
+  -e POSTGRES_DB=booking_db \
+  -p 5432:5432 \
+  -d postgres:16
 ```
 
-Without global `turbo`:
+### 4. Run migrations
 
-```sh
-npx turbo build --filter=docs
-pnpm exec turbo build --filter=docs
-pnpm exec turbo build --filter=docs
+```bash
+pnpm --filter api run db:migrate
 ```
 
-### Develop
+### 5. Start the development servers
 
-To develop all apps and packages, run the following command:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo dev
+```bash
+pnpm dev
+# web -> http://localhost:3000
+# api -> http://localhost:4000
 ```
 
-Without global `turbo`, use your package manager:
+---
 
-```sh
-cd my-turborepo
-npx turbo dev
-pnpm exec turbo dev
-pnpm exec turbo dev
+## Environment Variables
+
+### `apps/api/.env`
+
+| Variable | Description | Example |
+|---|---|---|
+| `DATABASE_URL` | PostgreSQL connection URL | `postgresql://postgres:password@localhost:5432/booking_db` |
+| `JWT_SECRET` | JWT signing secret | `change-me-in-production` |
+| `PORT` | API port | `4000` |
+
+### `apps/web/.env.local`
+
+| Variable | Description | Example |
+|---|---|---|
+| `NEXT_PUBLIC_API_URL` | Backend API base URL | `http://localhost:4000` |
+
+---
+
+## Database Setup
+
+### Schema
+
+```text
+users
+├── id          UUID (PK)
+├── email       VARCHAR(255) UNIQUE
+├── password    VARCHAR(255)         -- bcrypt hash
+├── name        VARCHAR(255)
+└── created_at  TIMESTAMP
+
+bookings
+├── id          UUID (PK)
+├── user_id     UUID (FK -> users.id)
+├── date        VARCHAR(10)          -- "2024-03-15"
+├── time_slot   VARCHAR(10)          -- "09:00"
+├── duration    VARCHAR(10)          -- "60min"
+├── status      VARCHAR(20)          -- "confirmed"
+└── created_at  TIMESTAMP
+
+INDEX: bookings_date_timeslot_unique (date, time_slot) -- prevents double booking
 ```
 
-You can develop a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
+### Migration commands
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
+```bash
+# Generate migration files
+pnpm --filter api run db:generate
 
-```sh
-turbo dev --filter=web
+# Apply migrations to the database
+pnpm --filter api run db:migrate
+
+# Open Drizzle Studio
+pnpm --filter api run db:studio
 ```
 
-Without global `turbo`:
+---
 
-```sh
-npx turbo dev --filter=web
-pnpm exec turbo dev --filter=web
-pnpm exec turbo dev --filter=web
+## API Documentation
+
+Base URL: `http://localhost:4000`
+
+### Auth
+
+#### `POST /auth/register`
+
+Creates a new user account.
+
+**Request body:**
+```json
+{
+  "name": "Alex Johnson",
+  "email": "alex@example.com",
+  "password": "123456"
+}
 ```
 
-### Remote Caching
-
-> [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
-
-Turborepo can use a technique known as [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
-
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup?utm_source=turborepo-examples), then enter the following commands:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo login
+**Response `201`:**
+```json
+{
+  "access_token": "eyJhbGc...",
+  "userId": "uuid",
+  "email": "alex@example.com"
+}
 ```
 
-Without global `turbo`, use your package manager:
+---
 
-```sh
-cd my-turborepo
-npx turbo login
-pnpm exec turbo login
-pnpm exec turbo login
+#### `POST /auth/login`
+
+Signs in an existing user.
+
+**Request body:**
+```json
+{
+  "email": "alex@example.com",
+  "password": "123456"
+}
 ```
 
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
+**Response `200`:** Same format as `POST /auth/register`.
 
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
+**Error responses:**
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
+| Code | Description |
+|---|---|
+| `401` | Invalid email or password |
 
-```sh
-turbo link
+---
+
+#### `GET /auth/me` 🔒
+
+Returns the currently authenticated user.
+
+**Headers:** `Authorization: Bearer <token>`
+
+**Response `200`:**
+```json
+{
+  "id": "uuid",
+  "email": "alex@example.com",
+  "name": "Alex Johnson",
+  "createdAt": "2024-03-15T10:00:00Z"
+}
 ```
 
-Without global `turbo`:
+---
 
-```sh
-npx turbo link
-pnpm exec turbo link
-pnpm exec turbo link
+### Bookings
+
+#### `GET /bookings/available`
+
+Returns available booking slots for a specific date.
+
+**Query params:**
+
+| Param | Required | Description | Example |
+|---|---|---|---|
+| `date` | Yes | Date in `YYYY-MM-DD` format | `2024-06-15` |
+| `timezone` | No | IANA timezone, defaults to `UTC` | `Europe/Istanbul` |
+
+**Response `200`:**
+```json
+[
+  {
+    "timeSlot": "09:00",
+    "available": true,
+    "duration": "60min",
+    "utcTime": "2024-06-15T06:00:00.000Z"
+  },
+  {
+    "timeSlot": "10:00",
+    "available": false,
+    "duration": "60min",
+    "utcTime": "2024-06-15T07:00:00.000Z"
+  }
+]
 ```
 
-## Useful Links
+**Error responses:**
 
-Learn more about the power of Turborepo:
+| Code | Description |
+|---|---|
+| `400` | Past date, invalid format, or invalid timezone |
 
-- [Tasks](https://turborepo.dev/docs/crafting-your-repository/running-tasks)
-- [Caching](https://turborepo.dev/docs/crafting-your-repository/caching)
-- [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching)
-- [Filtering](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters)
-- [Configuration Options](https://turborepo.dev/docs/reference/configuration)
-- [CLI Usage](https://turborepo.dev/docs/reference/command-line-reference)
+---
+
+#### `POST /bookings` 🔒
+
+Creates a new booking.
+
+**Headers:** `Authorization: Bearer <token>`
+
+**Request body:**
+```json
+{
+  "date": "2024-06-15",
+  "timeSlot": "09:00",
+  "duration": "60min"
+}
+```
+
+**Response `201`:**
+```json
+{
+  "message": "Booking created successfully",
+  "booking": {
+    "id": "uuid",
+    "userId": "uuid",
+    "date": "2024-06-15",
+    "timeSlot": "09:00",
+    "duration": "60min",
+    "status": "confirmed",
+    "createdAt": "2024-03-15T10:00:00Z"
+  }
+}
+```
+
+**Error responses:**
+
+| Code | Description |
+|---|---|
+| `400` | Invalid slot, invalid format, or invalid timezone |
+| `401` | Missing or invalid token |
+| `409` | Slot already booked |
+
+---
+
+#### `GET /bookings/my` 🔒
+
+Returns the authenticated user's bookings.
+
+**Headers:** `Authorization: Bearer <token>`
+
+**Response `200`:**
+```json
+[
+  {
+    "id": "uuid",
+    "userId": "uuid",
+    "date": "2024-06-15",
+    "timeSlot": "09:00",
+    "duration": "60min",
+    "status": "confirmed",
+    "createdAt": "2024-03-15T10:00:00Z"
+  }
+]
+```
+
+Protected endpoints require the `Authorization: Bearer <token>` header.
+
+---
+
+## Tests
+
+```bash
+# All backend tests
+pnpm --filter api exec jest --runInBand
+
+# Backend unit tests only
+pnpm --filter api exec jest src/bookings/bookings.service.spec.ts src/auth/auth.service.spec.ts --runInBand
+
+# Backend integration tests only
+pnpm --filter api exec jest test/bookings.e2e-spec.ts --runInBand
+
+# Frontend E2E tests
+pnpm --filter web run e2e
+
+# Coverage report
+pnpm --filter api exec jest --coverage --runInBand
+```
+
+Current coverage: about `89%` statements and `77%` branches.
+
+---
+
+## Development Commands
+
+```bash
+pnpm dev              # Start all apps
+pnpm build            # Production build
+pnpm lint             # Run lint across the workspace
+pnpm typecheck        # Run TypeScript checks
+
+pnpm --filter api run db:generate   # Generate migrations
+pnpm --filter api run db:migrate    # Apply migrations
+pnpm --filter api run db:studio     # Open Drizzle Studio
+```

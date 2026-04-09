@@ -1,0 +1,76 @@
+{
+  "nav": {
+    "title": "Al-Mustashar",
+    "home": "Home",
+    "profile": "Profile"
+  },
+  "profile": {
+    "availableForSessions": "Available for sessions",
+    "bio": "Bio",
+    "topics": "Topics I can help with",
+    "about": "About",
+    "advicePrefix": "Things I can advise on:",
+    "closingOne": "I love helping others, especially hungry entrepreneurs.",
+    "closingTwo": "Currently expanding my founder community."
+  },
+  "booking": {
+    "availableDays": "Available Days",
+    "sessionDuration": "Session duration is 60 minutes, pre-set by the consultant",
+    "availableTimes": "Available Times",
+    "timezoneNote": "Booking will be in your local timezone",
+    "liveUpdates": "Availability refreshes automatically while you are viewing this date",
+    "noTimesAvailable": "No available times for this day yet",
+    "slotLoadError": "Available times could not be loaded right now",
+    "slotTakenNotice": "That time was just booked by someone else. Please choose another slot.",
+    "bookSession": "Book a Session",
+    "confirmTitle": "Confirm Booking",
+    "confirmBody": "The following session will be created",
+    "confirmButton": "Confirm",
+    "cancel": "Cancel",
+    "successTitle": "Session Booked!",
+    "newBooking": "Book another session",
+    "selectDate": "Select a date",
+    "selectTime": "Select a time",
+    "dateLabel": "Date",
+    "timeLabel": "Time",
+    "durationLabel": "Duration",
+    "durationValue": "60 min",
+    "loginNotice": "You can browse the calendar now. Sign in to complete your booking.",
+    "loginCta": "Sign in",
+    "bookingSystem": "Booking System",
+    "bookingIntro": "Pick an available day and time for your next session.",
+    "loading": "Creating..."
+  },
+  "days": {
+    "sun": "Sun",
+    "mon": "Mon",
+    "tue": "Tue",
+    "wed": "Wed",
+    "thu": "Thu",
+    "fri": "Fri",
+    "sat": "Sat"
+  },
+  "auth": {
+    "welcome": "Welcome Back",
+    "login": "Sign in",
+    "register": "Create account",
+    "name": "Name",
+    "email": "Email",
+    "password": "Password",
+    "loading": "Loading...",
+    "noAccount": "Don't have an account?",
+    "haveAccount": "Already a member?",
+    "genericError": "Something went wrong"
+  },
+  "profilePage": {
+    "backHome": "Back to booking",
+    "logout": "Sign out",
+    "total": "Total",
+    "upcoming": "Upcoming",
+    "past": "Past",
+    "upcomingTitle": "Upcoming bookings",
+    "pastTitle": "Past bookings",
+    "upcomingEmpty": "You have no upcoming bookings",
+    "pastEmpty": "You have no past bookings"
+  }
+}

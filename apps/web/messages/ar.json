@@ -1,0 +1,74 @@
+{
+  "nav": {
+    "title": "المستشار"
+  },
+  "profile": {
+    "availableForSessions": "متاح للجلسات",
+    "bio": "نبذة",
+    "topics": "أشياء يمكنني أن أنصح بها",
+    "about": "نبذة تعريفية",
+    "advicePrefix": "أشياء يمكنني أن أنصح بها:",
+    "closingOne": "أحب مساعدة الآخرين، وخاصة رواد الأعمال الجائعين.",
+    "closingTwo": "أوسع حالياً مجتمع المؤسسين الخاص بي."
+  },
+  "booking": {
+    "availableDays": "الأيام المتاحة",
+    "sessionDuration": "مدة الجلسة 60 دقيقة محددة مسبقاً من قبل المستشار",
+    "availableTimes": "الأوقات المتاحة",
+    "timezoneNote": "سيتم الحجز بتوقيت بلدك الحالي",
+    "liveUpdates": "يتم تحديث التوفر تلقائياً أثناء عرض هذا اليوم",
+    "noTimesAvailable": "لا توجد أوقات متاحة لهذا اليوم حالياً",
+    "slotLoadError": "تعذر تحميل الأوقات المتاحة الآن",
+    "slotTakenNotice": "تم حجز هذا الوقت للتو من مستخدم آخر. اختر وقتاً مختلفاً.",
+    "bookSession": "حجز جلسة",
+    "confirmTitle": "تأكيد الحجز",
+    "confirmBody": "سيتم إنشاء الجلسة التالية",
+    "confirmButton": "تأكيد",
+    "cancel": "إلغاء",
+    "successTitle": "تم حجز الجلسة!",
+    "newBooking": "حجز جلسة أخرى",
+    "selectDate": "اختر يوماً",
+    "selectTime": "اختر وقتاً",
+    "dateLabel": "اليوم",
+    "timeLabel": "الوقت",
+    "durationLabel": "المدة",
+    "durationValue": "60 دقيقة",
+    "loginNotice": "يمكنك تصفح الأوقات الآن. سجّل الدخول لإكمال الحجز.",
+    "loginCta": "تسجيل الدخول",
+    "bookingSystem": "نظام الحجوزات",
+    "bookingIntro": "اختر يوماً ووقتاً مناسبين لحجز جلستك القادمة.",
+    "loading": "جارٍ الإنشاء..."
+  },
+  "days": {
+    "sun": "أحد",
+    "mon": "اثن",
+    "tue": "ثلا",
+    "wed": "أرب",
+    "thu": "خمي",
+    "fri": "جمع",
+    "sat": "سبت"
+  },
+  "auth": {
+    "welcome": "مرحباً بعودتك",
+    "login": "تسجيل الدخول",
+    "register": "إنشاء حساب",
+    "name": "الاسم",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "loading": "جارٍ التحميل...",
+    "noAccount": "ليس لديك حساب؟",
+    "haveAccount": "هل لديك حساب بالفعل؟",
+    "genericError": "حدث خطأ ما"
+  },
+  "profilePage": {
+    "backHome": "العودة للحجز",
+    "logout": "تسجيل الخروج",
+    "total": "الإجمالي",
+    "upcoming": "القادمة",
+    "past": "السابقة",
+    "upcomingTitle": "الحجوزات القادمة",
+    "pastTitle": "الحجوزات السابقة",
+    "upcomingEmpty": "لا توجد لديك حجوزات قادمة",
+    "pastEmpty": "لا توجد لديك حجوزات سابقة"
+  }
+}

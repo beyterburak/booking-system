@@ -1,38 +1,60 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
 # Dependencies
-node_modules
+node_modules/
+**/node_modules/
+node_modules.corrupt-*/
 .pnp
 .pnp.js
 
-# Local env files
+# Package manager / cache
+.turbo/
+.pnpm-store/
+
+# Environment files
 .env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
 
-# Testing
-coverage
+# Build outputs
+.next/
+**/.next/
+out/
+**/out/
+build/
+**/build/
+dist/
+**/dist/
 
-# Turbo
-.turbo
+# Testing artifacts
+coverage/
+**/coverage/
+playwright-report/
+**/playwright-report/
+test-results/
+**/test-results/
 
 # Vercel
-.vercel
+.vercel/
+**/.vercel/
 
-# Build Outputs
-.next/
-out/
-build
-dist
+# TypeScript / Next generated files
+*.tsbuildinfo
+next-env.d.ts
 
-
-# Debug
+# Logs
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+pnpm-debug.log*
+.pnpm-debug.log*
 
 # Misc
 .DS_Store
 *.pem
+AGENTS.md
+CLAUDE.md
+**/AGENTS.md
+**/CLAUDE.md
